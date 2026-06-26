@@ -140,8 +140,10 @@ const ResourcesTab = ({
               <ChevronRight className="w-4 h-4 flex-shrink-0 text-gray-400" />
             </div>
           )}
-          title="Resources"
-          buttonText={nextCursor ? "List More Resources" : "List Resources"}
+          title="Kaynaklar"
+          buttonText={
+            nextCursor ? "Daha Fazla Kaynak Listele" : "Kaynakları Listele"
+          }
           isButtonDisabled={!nextCursor && resources.length > 0}
         />
 
@@ -173,9 +175,11 @@ const ResourcesTab = ({
               <ChevronRight className="w-4 h-4 flex-shrink-0 text-gray-400" />
             </div>
           )}
-          title="Resource Templates"
+          title="Kaynak Şablonları"
           buttonText={
-            nextTemplateCursor ? "List More Templates" : "List Templates"
+            nextTemplateCursor
+              ? "Daha Fazla Şablon Listele"
+              : "Şablonları Listele"
           }
           isButtonDisabled={!nextTemplateCursor && resourceTemplates.length > 0}
         />
@@ -199,7 +203,7 @@ const ResourcesTab = ({
                   ? selectedResource.name
                   : selectedTemplate
                     ? selectedTemplate.name
-                    : "Select a resource or template"}
+                    : "Bir kaynak veya şablon seçin"}
               </h3>
             </div>
             {selectedResource && (
@@ -211,7 +215,7 @@ const ResourcesTab = ({
                       size="sm"
                       onClick={() => subscribeToResource(selectedResource.uri)}
                     >
-                      Subscribe
+                      Abone Ol
                     </Button>
                   )}
                 {resourceSubscriptionsSupported &&
@@ -223,7 +227,7 @@ const ResourcesTab = ({
                         unsubscribeFromResource(selectedResource.uri)
                       }
                     >
-                      Unsubscribe
+                      Abonelikten Çık
                     </Button>
                   )}
                 <Button
@@ -234,7 +238,7 @@ const ResourcesTab = ({
                   }
                 >
                   <RefreshCw className="w-4 h-4 mr-2" />
-                  Refresh
+                  Yenile
                 </Button>
               </div>
             )}
@@ -243,7 +247,7 @@ const ResourcesTab = ({
             {error ? (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
+                <AlertTitle>Hata</AlertTitle>
                 <AlertDescription className="break-all">
                   {error}
                 </AlertDescription>
@@ -283,14 +287,14 @@ const ResourcesTab = ({
                   onClick={handleReadTemplateResource}
                   disabled={Object.keys(templateValues).length === 0}
                 >
-                  Read Resource
+                  Kaynağı Oku
                 </Button>
               </div>
             ) : (
               <Alert>
                 <AlertDescription>
-                  Select a resource or template from the list to view its
-                  contents
+                  İçeriğini görüntülemek için listeden bir kaynak veya şablon
+                  seçin
                 </AlertDescription>
               </Alert>
             )}

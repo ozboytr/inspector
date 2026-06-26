@@ -10,7 +10,7 @@ const PingTab = ({ onPingClick }: { onPingClick: () => void }) => {
             onClick={onPingClick}
             className="font-bold py-6 px-12 rounded-full"
           >
-            Ping Server
+            Sunucuya Ping Gönder
           </Button>
         </div>
       </div>

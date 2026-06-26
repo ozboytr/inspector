@@ -46,7 +46,7 @@ const ElicitationRequest = ({
 
   if (isUrlMode) {
     // Per MCP SEP-1036 security requirements, only HTTPS URLs may be opened.
-    // Validate the server-supplied URL before exposing the "Open URL" affordance
+    // Validate the server-supplied URL before exposing the "URL'yi Aç" affordance
     // so non-https schemes (http:, file:, javascript:, data:) and malformed URLs
     // are refused rather than handed to window.open.
     let parsedUrl: URL | null = null;
@@ -74,7 +74,7 @@ const ElicitationRequest = ({
       >
         <div className="bg-gray-50 dark:bg-gray-800 dark:text-gray-100 p-2 rounded">
           <div className="space-y-2">
-            <h4 className="font-semibold">URL Request</h4>
+            <h4 className="font-semibold">URL İsteği</h4>
             <p className="text-sm">{requestData.message}</p>
           </div>
         </div>
@@ -83,7 +83,7 @@ const ElicitationRequest = ({
             data-testid="url-error"
             className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-400"
           >
-            <strong>Invalid URL:</strong> {urlError}
+            <strong>Geçersiz URL:</strong> {urlError}
           </div>
         )}
         <div className="flex space-x-2">
@@ -92,36 +92,36 @@ const ElicitationRequest = ({
             disabled={!!urlError}
             onClick={() => setShowUrlConfirm(true)}
           >
-            Open URL
+            URL'yi Aç
           </Button>
           <Button
             type="button"
             onClick={() => onResolve(request.id, { action: "accept" })}
           >
-            Accept
+            Kabul Et
           </Button>
           <Button
             type="button"
             variant="outline"
             onClick={() => onResolve(request.id, { action: "decline" })}
           >
-            Decline
+            Reddet
           </Button>
           <Button
             type="button"
             variant="outline"
             onClick={() => onResolve(request.id, { action: "cancel" })}
           >
-            Cancel
+            İptal
           </Button>
         </div>
 
         <Dialog open={showUrlConfirm} onOpenChange={setShowUrlConfirm}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Open External URL</DialogTitle>
+              <DialogTitle>Harici URL'yi Aç</DialogTitle>
               <DialogDescription>
-                The server is requesting you visit the following URL:
+                Sunucu şu URL'yi ziyaret etmenizi istiyor:
               </DialogDescription>
             </DialogHeader>
             {parsedUrl && (
@@ -146,9 +146,9 @@ const ElicitationRequest = ({
                 variant="outline"
                 onClick={() => setShowUrlConfirm(false)}
               >
-                Cancel
+                İptal
               </Button>
-              <Button onClick={handleConfirmOpen}>Open</Button>
+              <Button onClick={handleConfirmOpen}>Aç</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -194,7 +194,7 @@ const ElicitationRequest = ({
           typeof fieldValue === "string"
         ) {
           if (!validateEmailFormat(fieldValue)) {
-            setValidationError(`Invalid email format: ${fieldName}`);
+            setValidationError(`Geçersiz e-posta biçimi: ${fieldName}`);
             return false;
           }
         }
@@ -226,7 +226,7 @@ const ElicitationRequest = ({
       });
     } catch (error) {
       setValidationError(
-        error instanceof Error ? error.message : "Validation failed",
+        error instanceof Error ? error.message : "Doğrulama başarısız",
       );
     }
   };
@@ -239,8 +239,7 @@ const ElicitationRequest = ({
     onResolve(request.id, { action: "cancel" });
   };
 
-  const schemaTitle =
-    formRequest.requestedSchema.title || "Information Request";
+  const schemaTitle = formRequest.requestedSchema.title || "Bilgi İsteği";
   const schemaDescription = formRequest.requestedSchema.description;
 
   return (
@@ -256,7 +255,7 @@ const ElicitationRequest = ({
             <p className="text-xs text-muted-foreground">{schemaDescription}</p>
           )}
           <div className="mt-2">
-            <h5 className="text-xs font-medium mb-1">Request Schema:</h5>
+            <h5 className="text-xs font-medium mb-1">İstek Şeması:</h5>
             <JsonView
               data={JSON.stringify(formRequest.requestedSchema, null, 2)}
             />
@@ -266,7 +265,7 @@ const ElicitationRequest = ({
 
       <div className="flex-1 space-y-4">
         <div className="space-y-2">
-          <h4 className="font-medium">Response Form</h4>
+          <h4 className="font-medium">Yanıt Formu</h4>
           <DynamicJsonForm
             schema={formRequest.requestedSchema}
             value={formData}
@@ -279,7 +278,7 @@ const ElicitationRequest = ({
           {validationError && (
             <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
               <div className="text-sm text-red-600 dark:text-red-400">
-                <strong>Validation Error:</strong> {validationError}
+                <strong>Doğrulama Hatası:</strong> {validationError}
               </div>
             </div>
           )}
@@ -287,13 +286,13 @@ const ElicitationRequest = ({
 
         <div className="flex space-x-2 mt-1">
           <Button type="button" onClick={handleAccept}>
-            Submit
+            Gönder
           </Button>
           <Button type="button" variant="outline" onClick={handleDecline}>
-            Decline
+            Reddet
           </Button>
           <Button type="button" variant="outline" onClick={handleCancel}>
-            Cancel
+            İptal
           </Button>
         </div>
       </div>

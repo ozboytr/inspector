@@ -122,13 +122,13 @@ const Sidebar = ({
   const { toast } = useToast();
 
   const connectionTypeTip =
-    "Connect to server directly (requires CORS config on server) or via MCP Inspector Proxy";
+    "Sunucuya doğrudan (sunucuda CORS yapılandırması gerekir) veya MCP Inspector Proxy üzerinden bağlanın";
   // Reusable error reporter for copy actions
   const reportError = useCallback(
     (error: unknown) => {
       toast({
-        title: "Error",
-        description: `Failed to copy config: ${error instanceof Error ? error.message : String(error)}`,
+        title: "Hata",
+        description: `Yapılandırma kopyalanamadı: ${error instanceof Error ? error.message : String(error)}`,
         variant: "destructive",
       });
     },
@@ -148,14 +148,14 @@ const Sidebar = ({
       return {
         type: "sse",
         url: sseUrl,
-        note: "For SSE connections, add this URL directly in your MCP Client",
+        note: "SSE bağlantıları için bu URL'yi doğrudan MCP İstemcinize ekleyin",
       };
     }
     if (transportType === "streamable-http") {
       return {
         type: "streamable-http",
         url: sseUrl,
-        note: "For Streamable HTTP connections, add this URL directly in your MCP Client",
+        note: "Streamable HTTP bağlantıları için bu URL'yi doğrudan MCP İstemcinize ekleyin",
       };
     }
     return {};
@@ -189,13 +189,13 @@ const Sidebar = ({
           setCopiedServerEntry(true);
 
           toast({
-            title: "Config entry copied",
+            title: "Yapılandırma girdisi kopyalandı",
             description:
               transportType === "stdio"
-                ? "Server configuration has been copied to clipboard. Add this to your mcp.json inside the 'mcpServers' object with your preferred server name."
+                ? "Sunucu yapılandırması panoya kopyalandı. Bunu tercih ettiğiniz sunucu adıyla mcp.json dosyanızdaki 'mcpServers' nesnesinin içine ekleyin."
                 : transportType === "streamable-http"
-                  ? "Streamable HTTP URL has been copied. Use this URL directly in your MCP Client."
-                  : "SSE URL has been copied. Use this URL directly in your MCP Client.",
+                  ? "Streamable HTTP URL'si kopyalandı. Bu URL'yi doğrudan MCP İstemcinizde kullanın."
+                  : "SSE URL'si kopyalandı. Bu URL'yi doğrudan MCP İstemcinizde kullanın.",
           });
 
           setTimeout(() => {
@@ -219,9 +219,9 @@ const Sidebar = ({
           setCopiedServerFile(true);
 
           toast({
-            title: "Servers file copied",
+            title: "Sunucu dosyası kopyalandı",
             description:
-              "Servers configuration has been copied to clipboard. Add this to your mcp.json file. Current testing server will be added as 'default-server'",
+              "Sunucu yapılandırması panoya kopyalandı. Bunu mcp.json dosyanıza ekleyin. Geçerli test sunucusu 'default-server' olarak eklenecek",
           });
 
           setTimeout(() => {
@@ -253,7 +253,7 @@ const Sidebar = ({
               className="text-sm font-medium"
               htmlFor="transport-type-select"
             >
-              Transport Type
+              Taşıma Türü
             </label>
             <Select
               value={transportType}
@@ -262,7 +262,7 @@ const Sidebar = ({
               }
             >
               <SelectTrigger id="transport-type-select">
-                <SelectValue placeholder="Select transport type" />
+                <SelectValue placeholder="Taşıma türünü seçin" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="stdio">STDIO</SelectItem>
@@ -276,11 +276,11 @@ const Sidebar = ({
             <>
               <div className="space-y-2">
                 <label className="text-sm font-medium" htmlFor="command-input">
-                  Command
+                  Komut
                 </label>
                 <Input
                   id="command-input"
-                  placeholder="Command"
+                  placeholder="Komut"
                   value={command}
                   onChange={(e) => setCommand(e.target.value)}
                   onBlur={(e) => setCommand(e.target.value.trim())}
@@ -292,11 +292,11 @@ const Sidebar = ({
                   className="text-sm font-medium"
                   htmlFor="arguments-input"
                 >
-                  Arguments
+                  Argümanlar
                 </label>
                 <Input
                   id="arguments-input"
-                  placeholder="Arguments (space-separated)"
+                  placeholder="Argümanlar (boşlukla ayrılmış)"
                   value={args}
                   onChange={(e) => setArgs(e.target.value)}
                   className="font-mono"
@@ -341,7 +341,7 @@ const Sidebar = ({
                       className="text-sm font-medium"
                       htmlFor="connection-type-select"
                     >
-                      Connection Type
+                      Bağlantı Türü
                     </label>
                     <Select
                       value={connectionType}
@@ -350,11 +350,11 @@ const Sidebar = ({
                       }
                     >
                       <SelectTrigger id="connection-type-select">
-                        <SelectValue placeholder="Select connection type" />
+                        <SelectValue placeholder="Bağlantı türünü seçin" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="proxy">Via Proxy</SelectItem>
-                        <SelectItem value="direct">Direct</SelectItem>
+                        <SelectItem value="proxy">Proxy Üzerinden</SelectItem>
+                        <SelectItem value="direct">Doğrudan</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -387,7 +387,7 @@ const Sidebar = ({
                       <div className="flex gap-2">
                         <Input
                           aria-label={`Environment variable key ${idx + 1}`}
-                          placeholder="Key"
+                          placeholder="Anahtar"
                           value={key}
                           onChange={(e) => {
                             const newKey = e.target.value;
@@ -431,7 +431,7 @@ const Sidebar = ({
                         <Input
                           aria-label={`Environment variable value ${idx + 1}`}
                           type={shownEnvVars.has(key) ? "text" : "password"}
-                          placeholder="Value"
+                          placeholder="Değer"
                           value={value}
                           onChange={(e) => {
                             const newEnv = { ...env };
@@ -456,11 +456,15 @@ const Sidebar = ({
                             });
                           }}
                           aria-label={
-                            shownEnvVars.has(key) ? "Hide value" : "Show value"
+                            shownEnvVars.has(key)
+                              ? "Değeri gizle"
+                              : "Değeri göster"
                           }
                           aria-pressed={shownEnvVars.has(key)}
                           title={
-                            shownEnvVars.has(key) ? "Hide value" : "Show value"
+                            shownEnvVars.has(key)
+                              ? "Değeri gizle"
+                              : "Değeri göster"
                           }
                         >
                           {shownEnvVars.has(key) ? (
@@ -482,7 +486,7 @@ const Sidebar = ({
                       setEnv(newEnv);
                     }}
                   >
-                    Add Environment Variable
+                    Ortam Değişkeni Ekle
                   </Button>
                 </div>
               )}
@@ -507,7 +511,7 @@ const Sidebar = ({
                   Server Entry
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Copy Server Entry</TooltipContent>
+              <TooltipContent>Sunucu Girdisini Kopyala</TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -525,7 +529,7 @@ const Sidebar = ({
                   Servers File
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Copy Servers File</TooltipContent>
+              <TooltipContent>Sunucu Dosyasını Kopyala</TooltipContent>
             </Tooltip>
           </div>
 
@@ -542,7 +546,7 @@ const Sidebar = ({
               ) : (
                 <ChevronRight className="w-4 h-4 mr-2" />
               )}
-              Authentication
+              Kimlik Doğrulama
             </Button>
             {showAuthConfig && (
               <>
@@ -557,24 +561,26 @@ const Sidebar = ({
                   // OAuth Configuration
                   <div className="space-y-2 p-3  rounded border">
                     <h4 className="text-sm font-semibold flex items-center">
-                      OAuth 2.0 Flow
+                      OAuth 2.0 Akışı
                     </h4>
                     <div className="space-y-2">
-                      <label className="text-sm font-medium">Client ID</label>
+                      <label className="text-sm font-medium">
+                        İstemci Kimliği
+                      </label>
                       <Input
-                        placeholder="Client ID"
+                        placeholder="İstemci Kimliği"
                         onChange={(e) => setOauthClientId(e.target.value)}
                         value={oauthClientId}
                         data-testid="oauth-client-id-input"
                         className="font-mono"
                       />
                       <label className="text-sm font-medium">
-                        Client Secret
+                        İstemci Sırrı
                       </label>
                       <div className="flex gap-2">
                         <Input
                           type={showClientSecret ? "text" : "password"}
-                          placeholder="Client Secret (optional)"
+                          placeholder="İstemci Sırrı (isteğe bağlı)"
                           onChange={(e) => setOauthClientSecret(e.target.value)}
                           value={oauthClientSecret}
                           data-testid="oauth-client-secret-input"
@@ -586,11 +592,11 @@ const Sidebar = ({
                           className="h-9 w-9 p-0 shrink-0"
                           onClick={() => setShowClientSecret(!showClientSecret)}
                           aria-label={
-                            showClientSecret ? "Hide secret" : "Show secret"
+                            showClientSecret ? "Sırrı gizle" : "Sırrı göster"
                           }
                           aria-pressed={showClientSecret}
                           title={
-                            showClientSecret ? "Hide secret" : "Show secret"
+                            showClientSecret ? "Sırrı gizle" : "Sırrı göster"
                           }
                         >
                           {showClientSecret ? (
@@ -601,17 +607,17 @@ const Sidebar = ({
                         </Button>
                       </div>
                       <label className="text-sm font-medium">
-                        Redirect URL
+                        Yönlendirme URL'si
                       </label>
                       <Input
                         readOnly
-                        placeholder="Redirect URL"
+                        placeholder="Yönlendirme URL'si"
                         value={window.location.origin + "/oauth/callback"}
                         className="font-mono"
                       />
-                      <label className="text-sm font-medium">Scope</label>
+                      <label className="text-sm font-medium">Kapsam</label>
                       <Input
-                        placeholder="Scope (space-separated)"
+                        placeholder="Kapsam (boşlukla ayrılmış)"
                         onChange={(e) => setOauthScope(e.target.value)}
                         value={oauthScope}
                         data-testid="oauth-scope-input"
@@ -638,7 +644,7 @@ const Sidebar = ({
                 <ChevronRight className="w-4 h-4 mr-2" />
               )}
               <Settings className="w-4 h-4 mr-2" />
-              Configuration
+              Yapılandırma
             </Button>
             {showConfig && (
               <div className="space-y-2">
@@ -695,8 +701,8 @@ const Sidebar = ({
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="true">True</SelectItem>
-                            <SelectItem value="false">False</SelectItem>
+                            <SelectItem value="true">Doğru</SelectItem>
+                            <SelectItem value="false">Yanlış</SelectItem>
                           </SelectContent>
                         </Select>
                       ) : (
@@ -733,18 +739,20 @@ const Sidebar = ({
                   }}
                 >
                   <RotateCcw className="w-4 h-4 mr-2" />
-                  {transportType === "stdio" ? "Restart" : "Reconnect"}
+                  {transportType === "stdio"
+                    ? "Yeniden Başlat"
+                    : "Yeniden Bağlan"}
                 </Button>
                 <Button onClick={onDisconnect}>
                   <RefreshCwOff className="w-4 h-4 mr-2" />
-                  Disconnect
+                  Bağlantıyı Kes
                 </Button>
               </div>
             )}
             {connectionStatus !== "connected" && (
               <Button className="w-full" onClick={onConnect}>
                 <Play className="w-4 h-4 mr-2" />
-                Connect
+                Bağlan
               </Button>
             )}
 
@@ -767,18 +775,18 @@ const Sidebar = ({
                 {(() => {
                   switch (connectionStatus) {
                     case "connected":
-                      return "Connected";
+                      return "Bağlandı";
                     case "error": {
                       const hasProxyToken = config.MCP_PROXY_AUTH_TOKEN?.value;
                       if (!hasProxyToken) {
-                        return "Connection Error - Did you add the proxy session token in Configuration?";
+                        return "Bağlantı Hatası - Proxy oturum belirtecini Yapılandırma bölümüne eklediniz mi?";
                       }
-                      return "Connection Error - Check if your MCP server is running and proxy token is correct";
+                      return "Bağlantı Hatası - MCP sunucunuzun çalıştığını ve proxy belirtecinin doğru olduğunu kontrol edin";
                     }
                     case "error-connecting-to-proxy":
-                      return "Error Connecting to MCP Inspector Proxy - Check Console logs";
+                      return "MCP Inspector Proxy'ye bağlanırken hata - Konsol günlüklerini kontrol edin";
                     default:
-                      return "Disconnected";
+                      return "Bağlantı Kesildi";
                   }
                 })()}
               </span>
@@ -799,7 +807,7 @@ const Sidebar = ({
                     isValidWebsiteUrl = false;
                   }
                 }
-                const serverName = serverImplementation.name || "MCP Server";
+                const serverName = serverImplementation.name || "MCP Sunucusu";
                 return (
                   <div className="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg mb-4">
                     <div className="flex items-center gap-2 mb-1">
@@ -833,7 +841,7 @@ const Sidebar = ({
                           <div className="flex items-center gap-1 text-yellow-600 dark:text-yellow-500 mb-1">
                             <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" />
                             <span className="text-xs font-normal">
-                              Potentially malicious websiteURL field
+                              Olası kötü amaçlı websiteURL alanı
                             </span>
                           </div>
                         </TooltipTrigger>
@@ -857,7 +865,7 @@ const Sidebar = ({
                   className="text-sm font-medium"
                   htmlFor="logging-level-select"
                 >
-                  Logging Level
+                  Günlükleme Düzeyi
                 </label>
                 <Select
                   value={logLevel}
@@ -866,7 +874,7 @@ const Sidebar = ({
                   }
                 >
                   <SelectTrigger id="logging-level-select">
-                    <SelectValue placeholder="Select logging level" />
+                    <SelectValue placeholder="Günlükleme düzeyini seçin" />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.values(LoggingLevelSchema.enum).map((level) => (
@@ -893,14 +901,14 @@ const Sidebar = ({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="system">System</SelectItem>
-              <SelectItem value="light">Light</SelectItem>
-              <SelectItem value="dark">Dark</SelectItem>
+              <SelectItem value="system">Sistem</SelectItem>
+              <SelectItem value="light">Açık</SelectItem>
+              <SelectItem value="dark">Koyu</SelectItem>
             </SelectContent>
           </Select>
 
           <div className="flex items-center space-x-2">
-            <Button variant="ghost" title="Inspector Documentation" asChild>
+            <Button variant="ghost" title="Inspector Belgeleri" asChild>
               <a
                 href="https://modelcontextprotocol.io/docs/tools/inspector"
                 target="_blank"
@@ -909,7 +917,7 @@ const Sidebar = ({
                 <CircleHelp className="w-4 h-4 text-foreground" />
               </a>
             </Button>
-            <Button variant="ghost" title="Debugging Guide" asChild>
+            <Button variant="ghost" title="Hata Ayıklama Kılavuzu" asChild>
               <a
                 href="https://modelcontextprotocol.io/docs/tools/debugging"
                 target="_blank"
@@ -920,7 +928,7 @@ const Sidebar = ({
             </Button>
             <Button
               variant="ghost"
-              title="Report bugs or contribute on GitHub"
+              title="Hataları bildirin veya GitHub'da katkıda bulunun"
               asChild
             >
               <a

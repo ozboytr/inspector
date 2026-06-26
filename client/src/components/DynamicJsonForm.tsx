@@ -185,7 +185,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
           } catch (err) {
             // For invalid JSON, set error and reset to default if it's clearly malformed
             const errorMessage =
-              err instanceof Error ? err.message : "Invalid JSON";
+              err instanceof Error ? err.message : "Geçersiz JSON";
             setJsonError(errorMessage);
 
             // Reset to default for clearly invalid JSON (not just incomplete typing)
@@ -218,7 +218,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
           // Switch to form mode
           setIsJsonMode(false);
         } catch (err) {
-          setJsonError(err instanceof Error ? err.message : "Invalid JSON");
+          setJsonError(err instanceof Error ? err.message : "Geçersiz JSON");
         }
       } else {
         // Update raw JSON value when switching to JSON mode
@@ -240,7 +240,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
         debouncedUpdateParent(formatted);
         setJsonError(undefined);
       } catch (err) {
-        setJsonError(err instanceof Error ? err.message : "Invalid JSON");
+        setJsonError(err instanceof Error ? err.message : "Geçersiz JSON");
       }
     };
 
@@ -259,7 +259,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
         return { isValid: true, error: null };
       } catch (err) {
         const errorMessage =
-          err instanceof Error ? err.message : "Invalid JSON";
+          err instanceof Error ? err.message : "Geçersiz JSON";
         setJsonError(errorMessage);
         return { isValid: false, error: errorMessage };
       }
@@ -273,9 +273,8 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
         setCopiedJson(true);
 
         toast({
-          title: "JSON copied",
-          description:
-            "The JSON data has been successfully copied to your clipboard.",
+          title: "JSON kopyalandı",
+          description: "JSON verileri panonuza başarıyla kopyalandı.",
         });
 
         setTimeout(() => {
@@ -283,8 +282,8 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
         }, 2000);
       } catch (error) {
         toast({
-          title: "Error",
-          description: `Failed to copy JSON: ${error instanceof Error ? error.message : String(error)}`,
+          title: "Hata",
+          description: `JSON kopyalanamadı: ${error instanceof Error ? error.message : String(error)}`,
           variant: "destructive",
         });
       }
@@ -323,7 +322,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                 setJsonError(undefined);
               } catch (err) {
                 setJsonError(
-                  err instanceof Error ? err.message : "Invalid JSON",
+                  err instanceof Error ? err.message : "Geçersiz JSON",
                 );
               }
             }}
@@ -372,7 +371,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                   required={isRequired}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800"
                 >
-                  <option value="">Select an option...</option>
+                  <option value="">Bir seçenek seçin...</option>
                   {titledOptions.map((option) => (
                     <option
                       key={String(option.const)}
@@ -411,7 +410,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                   required={isRequired}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800"
                 >
-                  <option value="">Select an option...</option>
+                  <option value="">Bir seçenek seçin...</option>
                   {propSchema.enum.map((option, idx) => (
                     <option key={option} value={option}>
                       {names?.[idx] ?? option}
@@ -565,7 +564,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                     setJsonError(undefined);
                   } catch (err) {
                     setJsonError(
-                      err instanceof Error ? err.message : "Invalid JSON",
+                      err instanceof Error ? err.message : "Geçersiz JSON",
                     );
                   }
                 }}
@@ -655,10 +654,10 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                 {(propSchema.minItems || propSchema.maxItems) && (
                   <p className="text-xs text-gray-500">
                     {propSchema.minItems
-                      ? `Select at least ${propSchema.minItems}. `
+                      ? `En az ${propSchema.minItems}. `
                       : ""}
                     {propSchema.maxItems
-                      ? `Select at most ${propSchema.maxItems}.`
+                      ? `En fazla ${propSchema.maxItems}.`
                       : ""}
                   </p>
                 )}
@@ -700,7 +699,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                           handleFieldChange(path, newArray);
                         }}
                       >
-                        Remove
+                        Kaldır
                       </Button>
                     </div>
                   ))}
@@ -716,10 +715,10 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                     title={
                       propSchema.items?.description
                         ? `Add new ${propSchema.items.description}`
-                        : "Add new item"
+                        : "Yeni öğe ekle"
                     }
                   >
-                    Add Item
+                    Öğe Ekle
                   </Button>
                 </div>
               </div>
@@ -737,7 +736,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                   setJsonError(undefined);
                 } catch (err) {
                   setJsonError(
-                    err instanceof Error ? err.message : "Invalid JSON",
+                    err instanceof Error ? err.message : "Geçersiz JSON",
                   );
                 }
               }}
@@ -799,7 +798,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
                 size="sm"
                 onClick={formatJson}
               >
-                Format JSON
+                JSON'u Biçimlendir
               </Button>
             </>
           )}
@@ -809,7 +808,7 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
               size="sm"
               onClick={handleSwitchToFormMode}
             >
-              {isJsonMode ? "Switch to Form" : "Switch to JSON"}
+              {isJsonMode ? "Forma Geç" : "JSON'a Geç"}
             </Button>
           )}
         </div>
@@ -837,14 +836,14 @@ const DynamicJsonForm = forwardRef<DynamicJsonFormRef, DynamicJsonFormProps>(
           rawJsonValue !== "{}" ? (
           <div className="space-y-4 border rounded-md p-4">
             <p className="text-sm text-gray-500">
-              Form view not available for this JSON structure. Using simplified
-              view:
+              Bu JSON yapısı için form görünümü kullanılamıyor. Basitleştirilmiş
+              görünüm kullanılıyor:
             </p>
             <pre className="bg-gray-50 dark:bg-gray-800 dark:text-gray-100 p-4 rounded text-sm overflow-auto">
               {rawJsonValue}
             </pre>
             <p className="text-sm text-gray-500">
-              Use JSON mode for full editing capabilities.
+              Tam düzenleme özellikleri için JSON modunu kullanın.
             </p>
           </div>
         ) : (

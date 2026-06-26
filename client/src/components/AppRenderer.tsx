@@ -114,7 +114,7 @@ const AppRenderer = ({
     return (
       <Alert>
         <AlertCircle className="h-4 w-4" />
-        <AlertDescription>Waiting for MCP client...</AlertDescription>
+        <AlertDescription>MCP istemcisi bekleniyor...</AlertDescription>
       </Alert>
     );
   }

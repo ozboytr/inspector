@@ -75,14 +75,14 @@ const MetadataTab: React.FC<MetadataTabProps> = ({
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold">Metadata</h3>
+            <h3 className="text-lg font-semibold">Meta Veriler</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Key-value pairs that will be included in all MCP requests
+              Tüm MCP isteklerine eklenecek anahtar-değer çiftleri
             </p>
           </div>
           <Button onClick={addEntry} size="sm">
             <Plus className="w-4 h-4 mr-2" />
-            Add Entry
+            Girdi Ekle
           </Button>
         </div>
 
@@ -107,11 +107,11 @@ const MetadataTab: React.FC<MetadataTabProps> = ({
                 <div className="flex items-center space-x-2">
                   <div className="flex-1">
                     <Label htmlFor={`key-${index}`} className="sr-only">
-                      Key
+                      Anahtar
                     </Label>
                     <Input
                       id={`key-${index}`}
-                      placeholder="Key"
+                      placeholder="Anahtar"
                       value={entry.key}
                       onChange={(e) =>
                         updateEntry(index, "key", e.target.value)
@@ -125,11 +125,11 @@ const MetadataTab: React.FC<MetadataTabProps> = ({
                   </div>
                   <div className="flex-1">
                     <Label htmlFor={`value-${index}`} className="sr-only">
-                      Value
+                      Değer
                     </Label>
                     <Input
                       id={`value-${index}`}
-                      placeholder="Value"
+                      placeholder="Değer"
                       value={entry.value}
                       onChange={(e) =>
                         updateEntry(index, "value", e.target.value)
@@ -158,7 +158,8 @@ const MetadataTab: React.FC<MetadataTabProps> = ({
         {entries.length === 0 && (
           <div className="text-center py-8">
             <p className="text-gray-500 dark:text-gray-400 mb-4">
-              No metadata entries. Click "Add Entry" to add key-value pairs.
+              Meta veri girdisi yok. Anahtar-değer çiftleri eklemek için "Girdi
+              Ekle"ye tıklayın.
             </p>
           </div>
         )}

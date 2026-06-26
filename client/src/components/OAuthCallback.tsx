@@ -26,7 +26,7 @@ const OAuthCallback = ({ onConnect }: OAuthCallbackProps) => {
 
       const notifyError = (description: string) =>
         void toast({
-          title: "OAuth Authorization Error",
+          title: "OAuth Yetkilendirme Hatası",
           description,
           variant: "destructive",
         });
@@ -38,7 +38,7 @@ const OAuthCallback = ({ onConnect }: OAuthCallbackProps) => {
 
       const serverUrl = sessionStorage.getItem(SESSION_KEYS.SERVER_URL);
       if (!serverUrl) {
-        return notifyError("Missing Server URL");
+        return notifyError("Sunucu URL'si eksik");
       }
 
       let result;
@@ -63,8 +63,8 @@ const OAuthCallback = ({ onConnect }: OAuthCallbackProps) => {
 
       // Finally, trigger auto-connect
       toast({
-        title: "Success",
-        description: "Successfully authenticated with OAuth",
+        title: "Başarılı",
+        description: "OAuth ile kimlik doğrulama başarılı",
         variant: "default",
       });
       onConnect(serverUrl);
@@ -77,7 +77,7 @@ const OAuthCallback = ({ onConnect }: OAuthCallbackProps) => {
 
   return (
     <div className="flex items-center justify-center h-screen">
-      <p className="text-lg text-gray-500">Processing OAuth callback...</p>
+      <p className="text-lg text-gray-500">OAuth geri çağrısı işleniyor...</p>
     </div>
   );
 };

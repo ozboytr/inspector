@@ -45,12 +45,12 @@ const ElicitationTab = ({ pendingRequests, onResolve }: Props) => {
       <div className="h-96">
         <Alert>
           <AlertDescription>
-            When the server requests information from the user, requests will
-            appear here for response.
+            Sunucu kullanıcıdan bilgi istediğinde, yanıtlanacak istekler burada
+            görünür.
           </AlertDescription>
         </Alert>
         <div className="mt-4 space-y-4">
-          <h3 className="text-lg font-semibold">Recent Requests</h3>
+          <h3 className="text-lg font-semibold">Son İstekler</h3>
           {pendingRequests.map((request) => (
             <ElicitationRequest
               key={request.id}
@@ -59,7 +59,7 @@ const ElicitationTab = ({ pendingRequests, onResolve }: Props) => {
             />
           ))}
           {pendingRequests.length === 0 && (
-            <p className="text-gray-500">No pending requests</p>
+            <p className="text-gray-500">Bekleyen istek yok</p>
           )}
         </div>
       </div>

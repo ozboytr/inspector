@@ -128,8 +128,10 @@ const PromptsTab = ({
               <ChevronRight className="w-4 h-4 flex-shrink-0 text-gray-400 mt-1" />
             </div>
           )}
-          title="Prompts"
-          buttonText={nextCursor ? "List More Prompts" : "List Prompts"}
+          title="İstemler"
+          buttonText={
+            nextCursor ? "Daha Fazla İstem Listele" : "İstemleri Listele"
+          }
           isButtonDisabled={!nextCursor && prompts.length > 0}
         />
 
@@ -143,7 +145,7 @@ const PromptsTab = ({
                 />
               )}
               <h3 className="font-semibold">
-                {selectedPrompt ? selectedPrompt.name : "Select a prompt"}
+                {selectedPrompt ? selectedPrompt.name : "Bir istem seçin"}
               </h3>
             </div>
           </div>
@@ -151,7 +153,7 @@ const PromptsTab = ({
             {error ? (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
+                <AlertTitle>Hata</AlertTitle>
                 <AlertDescription className="break-all">
                   {error}
                 </AlertDescription>
@@ -182,14 +184,14 @@ const PromptsTab = ({
                       <p className="text-xs text-gray-500 mt-1">
                         {arg.description}
                         {arg.required && (
-                          <span className="text-xs mt-1 ml-1">(Required)</span>
+                          <span className="text-xs mt-1 ml-1">(Zorunlu)</span>
                         )}
                       </p>
                     )}
                   </div>
                 ))}
                 <Button onClick={handleGetPrompt} className="w-full">
-                  Get Prompt
+                  İstemi Al
                 </Button>
                 {promptContent && (
                   <JsonView data={promptContent} withCopyButton={false} />
@@ -198,7 +200,7 @@ const PromptsTab = ({
             ) : (
               <Alert>
                 <AlertDescription>
-                  Select a prompt from the list to view and use it
+                  Görüntülemek ve kullanmak için listeden bir istem seçin
                 </AlertDescription>
               </Alert>
             )}

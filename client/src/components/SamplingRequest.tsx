@@ -42,7 +42,7 @@ const SamplingRequest = ({
   const schema = useMemo(() => {
     const s: JsonSchemaType = {
       type: "object",
-      description: "Message result",
+      description: "Mesaj sonucu",
       properties: {
         model: {
           type: "string",
@@ -52,12 +52,12 @@ const SamplingRequest = ({
         stopReason: {
           type: "string",
           default: "endTurn",
-          description: "Stop reason",
+          description: "Durdurma nedeni",
         },
         role: {
           type: "string",
           default: "assistant",
-          description: "Role of the model",
+          description: "Modelin rolü",
         },
         content: {
           type: "object",
@@ -65,7 +65,7 @@ const SamplingRequest = ({
             type: {
               type: "string",
               default: "text",
-              description: "Type of content",
+              description: "İçerik türü",
             },
           },
         },
@@ -99,7 +99,7 @@ const SamplingRequest = ({
         mimeType: {
           type: "string",
           default: "",
-          description: "Mime type of the image",
+          description: "Görselin MIME türü",
         },
       };
       setMessageResult((prev) => ({
@@ -119,7 +119,7 @@ const SamplingRequest = ({
     const validationResult = CreateMessageResultSchema.safeParse(messageResult);
     if (!validationResult.success) {
       toast({
-        title: "Error",
+        title: "Hata",
         description: `There was an error validating the message result: ${validationResult.error.message}`,
         variant: "destructive",
       });
@@ -149,14 +149,14 @@ const SamplingRequest = ({
         </div>
         <div className="flex space-x-2 mt-1">
           <Button type="button" onClick={() => handleApprove(request.id)}>
-            Approve
+            Onayla
           </Button>
           <Button
             type="button"
             variant="outline"
             onClick={() => onReject(request.id)}
           >
-            Reject
+            Reddet
           </Button>
         </div>
       </form>

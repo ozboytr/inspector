@@ -32,8 +32,8 @@ export function Combobox({
   onInputChange,
   onFocus,
   options = [],
-  placeholder = "Select...",
-  emptyMessage = "No results found.",
+  placeholder = "Seç...",
+  emptyMessage = "Sonuç bulunamadı.",
   id,
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false);

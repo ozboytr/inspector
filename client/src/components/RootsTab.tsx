@@ -39,7 +39,7 @@ const RootsTab = ({
       <div className="space-y-4">
         <Alert>
           <AlertDescription>
-            Configure the root directories that the server can access
+            Sunucunun erişebileceği kök dizinleri yapılandırın
           </AlertDescription>
         </Alert>
 
@@ -64,11 +64,11 @@ const RootsTab = ({
         <div className="flex gap-2">
           <Button variant="outline" onClick={addRoot}>
             <Plus className="h-4 w-4 mr-2" />
-            Add Root
+            Kök Ekle
           </Button>
           <Button onClick={handleSave}>
             <Save className="h-4 w-4 mr-2" />
-            Save Changes
+            Değişiklikleri Kaydet
           </Button>
         </div>
       </div>

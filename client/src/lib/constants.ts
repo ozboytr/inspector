@@ -52,43 +52,43 @@ export const MCP_PROXY_TRANSPORT_ERROR_CODE = -32099;
  **/
 export const DEFAULT_INSPECTOR_CONFIG: InspectorConfig = {
   MCP_SERVER_REQUEST_TIMEOUT: {
-    label: "Request Timeout",
+    label: "İstek Zaman Aşımı",
     description:
-      "Client-side timeout (ms) - Inspector will cancel requests after this time",
+      "İstemci tarafı zaman aşımı (ms) - Inspector bu süreden sonra istekleri iptal eder",
     value: 300000, // 5 minutes - increased to support elicitation and other long-running tools
     is_session_item: false,
   },
   MCP_REQUEST_TIMEOUT_RESET_ON_PROGRESS: {
-    label: "Reset Timeout on Progress",
-    description: "Reset timeout on progress notifications",
+    label: "İlerleme Durumunda Zaman Aşımını Sıfırla",
+    description: "İlerleme bildirimlerinde zaman aşımını sıfırla",
     value: true,
     is_session_item: false,
   },
   MCP_REQUEST_MAX_TOTAL_TIMEOUT: {
-    label: "Maximum Total Timeout",
+    label: "Maksimum Toplam Zaman Aşımı",
     description:
-      "Maximum total timeout for requests sent to the MCP server (ms) (Use with progress notifications)",
+      "MCP sunucusuna gönderilen istekler için maksimum toplam zaman aşımı (ms) (İlerleme bildirimleriyle kullanın)",
     value: 60000,
     is_session_item: false,
   },
   MCP_PROXY_FULL_ADDRESS: {
-    label: "Inspector Proxy Address",
+    label: "Inspector Proxy Adresi",
     description:
-      "Set this if you are running the MCP Inspector Proxy on a non-default address. Example: http://10.1.1.22:5577",
+      "MCP Inspector Proxy'yi varsayılan olmayan bir adreste çalıştırıyorsanız bunu ayarlayın. Örnek: http://10.1.1.22:5577",
     value: "",
     is_session_item: false,
   },
   MCP_PROXY_AUTH_TOKEN: {
-    label: "Proxy Session Token",
+    label: "Proxy Oturum Belirteci",
     description:
-      "Session token for authenticating with the MCP Proxy Server (displayed in proxy console on startup)",
+      "MCP Proxy Sunucusuyla kimlik doğrulamak için oturum belirteci (başlangıçta proxy konsolunda gösterilir)",
     value: "",
     is_session_item: true,
   },
   MCP_TASK_TTL: {
-    label: "Task TTL",
+    label: "Görev TTL'si",
     description:
-      "Default Time-to-Live (TTL) in milliseconds for newly created tasks",
+      "Yeni oluşturulan görevler için milisaniye cinsinden varsayılan Yaşam Süresi (TTL)",
     value: 60000,
     is_session_item: false,
   },

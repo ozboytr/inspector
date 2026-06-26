@@ -74,7 +74,7 @@ const OAuthDebugCallback = ({ onConnect }: OAuthCallbackProps) => {
       }
 
       if (!params.code) {
-        onConnect({ errorMsg: "Missing authorization code" });
+        onConnect({ errorMsg: "Yetkilendirme kodu eksik" });
         return;
       }
 
@@ -102,7 +102,8 @@ const OAuthDebugCallback = ({ onConnect }: OAuthCallbackProps) => {
     <div className="flex items-center justify-center h-screen">
       <div className="mt-4 p-4 bg-secondary rounded-md max-w-md">
         <p className="mb-2 text-sm">
-          Please copy this authorization code and return to the Auth Debugger:
+          Lütfen bu yetkilendirme kodunu kopyalayın ve Kimlik Doğrulama Hata
+          Ayıklayıcısına dönün:
         </p>
         <code className="block p-2 bg-muted rounded-sm overflow-x-auto text-xs">
           {callbackParams.successful && "code" in callbackParams
@@ -110,8 +111,8 @@ const OAuthDebugCallback = ({ onConnect }: OAuthCallbackProps) => {
             : `No code found: ${callbackParams.error}, ${callbackParams.error_description}`}
         </code>
         <p className="mt-4 text-xs text-muted-foreground">
-          Close this tab and paste the code in the OAuth flow to complete
-          authentication.
+          Bu sekmeyi kapatın ve kimlik doğrulamayı tamamlamak için kodu OAuth
+          akışına yapıştırın.
         </p>
       </div>
     </div>

@@ -117,30 +117,30 @@ const AnnotationBadges = ({
   // Descriptions from MCP spec
   const badges = [
     {
-      label: "Read-only",
+      label: "Salt okunur",
       value: readOnly.value,
       implied: readOnly.implied,
-      description: "Tool does not modify its environment",
+      description: "Araç ortamını değiştirmez",
     },
     {
-      label: "Destructive",
+      label: "Yıkıcı",
       value: destructive.value,
       implied: destructive.implied,
       description:
-        "Tool may perform destructive updates (delete/overwrite data)",
+        "Araç yıkıcı güncellemeler yapabilir (veri silme/üzerine yazma)",
     },
     {
-      label: "Idempotent",
+      label: "İdempotent",
       value: idempotent.value,
       implied: idempotent.implied,
-      description: "Calling repeatedly with same args has no additional effect",
+      description: "Aynı argümanlarla tekrar çağırmanın ek etkisi yoktur",
     },
     {
-      label: "Open-world",
+      label: "Açık dünya",
       value: openWorld.value,
       implied: openWorld.implied,
       description:
-        "Tool may interact with external entities beyond its local environment",
+        "Araç yerel ortamının dışındaki harici varlıklarla etkileşime girebilir",
     },
   ];
 
@@ -149,7 +149,7 @@ const AnnotationBadges = ({
       {badges.map(({ label, value, implied, description }) => (
         <span
           key={label}
-          title={`${description}\n\nValue: ${value ? "Yes" : "No"} (${implied ? "implied default" : "explicitly set"})`}
+          title={`${description}\n\nValue: ${value ? "Evet" : "Hayır"} (${implied ? "örtük varsayılan" : "açıkça ayarlanmış"})`}
           className={cn(
             "inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border",
             "bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600",
@@ -300,8 +300,10 @@ const ToolsTab = ({
               <ChevronRight className="w-4 h-4 flex-shrink-0 text-gray-400 mt-1" />
             </div>
           )}
-          title="Tools"
-          buttonText={nextCursor ? "List More Tools" : "List Tools"}
+          title="Araçlar"
+          buttonText={
+            nextCursor ? "Daha Fazla Araç Listele" : "Araçları Listele"
+          }
           isButtonDisabled={!nextCursor && tools.length > 0}
         />
 
@@ -317,7 +319,7 @@ const ToolsTab = ({
               <h3 className="font-semibold">
                 {selectedTool
                   ? selectedTool.title || selectedTool.name
-                  : "Select a tool"}
+                  : "Bir araç seçin"}
               </h3>
             </div>
           </div>
@@ -327,7 +329,7 @@ const ToolsTab = ({
                 {error && (
                   <Alert variant="destructive">
                     <AlertCircle className="h-4 w-4" />
-                    <AlertTitle>Error</AlertTitle>
+                    <AlertTitle>Hata</AlertTitle>
                     <AlertDescription className="break-all">
                       {error}
                     </AlertDescription>
@@ -423,7 +425,7 @@ const ToolsTab = ({
                                 htmlFor={key}
                                 className="text-sm font-medium text-gray-700 dark:text-gray-300"
                               >
-                                {prop.description || "Toggle this option"}
+                                {prop.description || "Bu seçeneği değiştir"}
                               </label>
                             </div>
                           ) : prop.type === "string" && prop.enum ? (
@@ -450,7 +452,7 @@ const ToolsTab = ({
                               <SelectTrigger id={key} className="mt-1">
                                 <SelectValue
                                   placeholder={
-                                    prop.description || "Select an option"
+                                    prop.description || "Bir seçenek seçin"
                                   }
                                 />
                               </SelectTrigger>
@@ -584,7 +586,7 @@ const ToolsTab = ({
                 <div className="pb-4">
                   <div className="flex items-center justify-between mb-2">
                     <h4 className="text-sm font-semibold">
-                      Tool-specific Metadata:
+                      Araca Özgü Meta Veriler:
                     </h4>
                     <Button
                       size="sm"
@@ -607,12 +609,12 @@ const ToolsTab = ({
                         ])
                       }
                     >
-                      Add Pair
+                      Çift Ekle
                     </Button>
                   </div>
                   {metadataEntries.length === 0 ? (
                     <p className="text-xs text-muted-foreground">
-                      No metadata pairs.
+                      Meta veri çifti yok.
                     </p>
                   ) : (
                     <div className="space-y-2">
@@ -638,7 +640,7 @@ const ToolsTab = ({
                                 htmlFor={`metadata-key-${entry.id}`}
                                 className="text-xs shrink-0"
                               >
-                                Key
+                                Anahtar
                               </Label>
                               <Input
                                 id={`metadata-key-${entry.id}`}
@@ -663,7 +665,7 @@ const ToolsTab = ({
                                 htmlFor={`metadata-value-${entry.id}`}
                                 className="text-xs shrink-0"
                               >
-                                Value
+                                Değer
                               </Label>
                               <Input
                                 id={`metadata-value-${entry.id}`}
@@ -716,7 +718,7 @@ const ToolsTab = ({
                 {selectedTool.outputSchema && (
                   <div className="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
                     <div className="flex items-center justify-between mb-2">
-                      <h4 className="text-sm font-semibold">Output Schema:</h4>
+                      <h4 className="text-sm font-semibold">Çıktı Şeması:</h4>
                       <Button
                         size="sm"
                         variant="ghost"
@@ -728,12 +730,12 @@ const ToolsTab = ({
                         {isOutputSchemaExpanded ? (
                           <>
                             <ChevronUp className="h-3 w-3 mr-1" />
-                            Collapse
+                            Daralt
                           </>
                         ) : (
                           <>
                             <ChevronDown className="h-3 w-3 mr-1" />
-                            Expand
+                            Genişlet
                           </>
                         )}
                       </Button>
@@ -766,12 +768,12 @@ const ToolsTab = ({
                           {isMetadataExpanded ? (
                             <>
                               <ChevronUp className="h-3 w-3 mr-1" />
-                              Collapse
+                              Daralt
                             </>
                           ) : (
                             <>
                               <ChevronDown className="h-3 w-3 mr-1" />
-                              Expand
+                              Genişlet
                             </>
                           )}
                         </Button>
@@ -801,7 +803,7 @@ const ToolsTab = ({
                       htmlFor="run-as-task"
                       className="text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer"
                     >
-                      Run as task
+                      Görev olarak çalıştır
                     </Label>
                   </div>
                 )}
@@ -848,12 +850,12 @@ const ToolsTab = ({
                   {isToolRunning || isPollingTask ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      {isPollingTask ? "Polling Task..." : "Running..."}
+                      {isPollingTask ? "Görev yoklanıyor..." : "Çalışıyor..."}
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />
-                      Run Tool
+                      Aracı Çalıştır
                     </>
                   )}
                 </Button>
@@ -867,7 +869,7 @@ const ToolsTab = ({
                         setCopied(true);
                       } catch (error) {
                         toast({
-                          title: "Error",
+                          title: "Hata",
                           description: `There was an error copying input to the clipboard: ${error instanceof Error ? error.message : String(error)}`,
                           variant: "destructive",
                         });
@@ -894,7 +896,8 @@ const ToolsTab = ({
             ) : (
               <Alert>
                 <AlertDescription>
-                  Select a tool from the list to view its details and run it
+                  Ayrıntılarını görüntülemek ve çalıştırmak için listeden bir
+                  araç seçin
                 </AlertDescription>
               </Alert>
             )}

@@ -662,7 +662,7 @@ const App = () => {
               ...currentState,
               statusMessage: {
                 type: "success",
-                message: "Authentication completed successfully",
+                message: "Kimlik doğrulama başarıyla tamamlandı",
               },
               isInitiatingAuth: false,
             });
@@ -674,7 +674,7 @@ const App = () => {
               error instanceof Error ? error : new Error(String(error)),
             statusMessage: {
               type: "error",
-              message: `Failed to complete OAuth flow: ${error instanceof Error ? error.message : String(error)}`,
+              message: `OAuth akışı tamamlanamadı: ${error instanceof Error ? error.message : String(error)}`,
             },
             isInitiatingAuth: false,
           });
@@ -797,7 +797,7 @@ const App = () => {
   const handleRejectSampling = (id: number) => {
     setPendingSampleRequests((prev) => {
       const request = prev.find((r) => r.id === id);
-      request?.reject(new Error("Sampling request rejected"));
+      request?.reject(new Error("Örnekleme isteği reddedildi"));
 
       navigateToOriginatingTab(request?.originatingTab);
 
@@ -1174,7 +1174,7 @@ const App = () => {
                   content: [
                     {
                       type: "text",
-                      text: `Task ${taskStatus.status}: ${taskStatus.statusMessage || "No additional information"}`,
+                      text: `Task ${taskStatus.status}: ${taskStatus.statusMessage || "Ek bilgi yok"}`,
                     },
                   ],
                   isError: true,
@@ -1349,7 +1349,7 @@ const App = () => {
       () => import("./components/OAuthCallback"),
     );
     return (
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<div>Yükleniyor...</div>}>
         <OAuthCallback onConnect={onOAuthConnect} />
       </Suspense>
     );
@@ -1360,7 +1360,7 @@ const App = () => {
       () => import("./components/OAuthDebugCallback"),
     );
     return (
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<div>Yükleniyor...</div>}>
         <OAuthDebugCallback onConnect={onOAuthDebugConnect} />
       </Suspense>
     );
@@ -1420,7 +1420,7 @@ const App = () => {
             zIndex: 10,
             background: isSidebarDragging ? "rgba(0,0,0,0.08)" : "transparent",
           }}
-          aria-label="Resize sidebar"
+          aria-label="Kenar çubuğunu yeniden boyutlandır"
           data-testid="sidebar-drag-handle"
         />
       </div>
@@ -1441,32 +1441,32 @@ const App = () => {
                   disabled={!serverCapabilities?.resources}
                 >
                   <Files className="w-4 h-4 mr-2" />
-                  Resources
+                  Kaynaklar
                 </TabsTrigger>
                 <TabsTrigger
                   value="prompts"
                   disabled={!serverCapabilities?.prompts}
                 >
                   <MessageSquare className="w-4 h-4 mr-2" />
-                  Prompts
+                  İstemler
                 </TabsTrigger>
                 <TabsTrigger
                   value="tools"
                   disabled={!serverCapabilities?.tools}
                 >
                   <Hammer className="w-4 h-4 mr-2" />
-                  Tools
+                  Araçlar
                 </TabsTrigger>
                 <TabsTrigger
                   value="tasks"
                   disabled={!serverCapabilities?.tasks}
                 >
                   <ListTodo className="w-4 h-4 mr-2" />
-                  Tasks
+                  Görevler
                 </TabsTrigger>
                 <TabsTrigger value="apps">
                   <AppWindow className="w-4 h-4 mr-2" />
-                  Apps
+                  Uygulamalar
                 </TabsTrigger>
                 <TabsTrigger value="ping">
                   <Bell className="w-4 h-4 mr-2" />
@@ -1492,15 +1492,15 @@ const App = () => {
                 </TabsTrigger>
                 <TabsTrigger value="roots">
                   <FolderTree className="w-4 h-4 mr-2" />
-                  Roots
+                  Kökler
                 </TabsTrigger>
                 <TabsTrigger value="auth">
                   <Key className="w-4 h-4 mr-2" />
-                  Auth
+                  Kimlik Doğrulama
                 </TabsTrigger>
                 <TabsTrigger value="metadata">
                   <Settings className="w-4 h-4 mr-2" />
-                  Metadata
+                  Meta Veriler
                 </TabsTrigger>
               </TabsList>
 
@@ -1754,18 +1754,18 @@ const App = () => {
           ) : (
             <div className="flex flex-col items-center justify-center h-full gap-4">
               <p className="text-lg text-gray-500 dark:text-gray-400">
-                Connect to an MCP server to start inspecting
+                İncelemeye başlamak için bir MCP sunucusuna bağlanın
               </p>
               <div className="flex items-center gap-2">
                 <p className="text-sm text-muted-foreground">
-                  Need to configure authentication?
+                  Kimlik doğrulamayı yapılandırmanız mı gerekiyor?
                 </p>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setIsAuthDebuggerVisible(true)}
                 >
-                  Open Auth Settings
+                  Kimlik Doğrulama Ayarlarını Aç
                 </Button>
               </div>
             </div>

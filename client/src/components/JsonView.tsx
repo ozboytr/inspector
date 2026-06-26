@@ -47,7 +47,7 @@ const JsonView = memo(
         setCopied(true);
       } catch (error) {
         toast({
-          title: "Error",
+          title: "Hata",
           description: `There was an error coping result into the clipboard: ${error instanceof Error ? error.message : String(error)}`,
           variant: "destructive",
         });
@@ -157,7 +157,7 @@ const JsonNode = memo(
           setCopied(true);
         } catch (error) {
           toast({
-            title: "Error",
+            title: "Hata",
             description: `There was an error coping result into the clipboard: ${error instanceof Error ? error.message : String(error)}`,
             variant: "destructive",
           });
@@ -280,8 +280,8 @@ const JsonNode = memo(
                 e.stopPropagation();
                 handleCopyValue(value as unknown as JsonValue);
               }}
-              aria-label={name ? `Copy value of ${name}` : "Copy value"}
-              title={name ? `Copy value of ${name}` : "Copy value"}
+              aria-label={name ? `Copy value of ${name}` : "Değeri kopyala"}
+              title={name ? `Copy value of ${name}` : "Değeri kopyala"}
             >
               {copied ? (
                 <CheckCheck className="size-4 dark:text-green-700 text-green-600" />
@@ -306,7 +306,9 @@ const JsonNode = memo(
               "cursor-pointer break-all whitespace-pre-wrap",
             )}
             onClick={() => setIsExpanded(!isExpanded)}
-            title={isExpanded ? "Click to collapse" : "Click to expand"}
+            title={
+              isExpanded ? "Daraltmak için tıkla" : "Genişletmek için tıkla"
+            }
           >
             {isExpanded ? `"${value}"` : `"${value.slice(0, maxLength)}..."`}
           </pre>
@@ -317,8 +319,8 @@ const JsonNode = memo(
               e.stopPropagation();
               handleCopyValue(value as unknown as JsonValue);
             }}
-            aria-label={name ? `Copy value of ${name}` : "Copy value"}
-            title={name ? `Copy value of ${name}` : "Copy value"}
+            aria-label={name ? `Copy value of ${name}` : "Değeri kopyala"}
+            title={name ? `Copy value of ${name}` : "Değeri kopyala"}
           >
             {copied ? (
               <CheckCheck className="size-4 dark:text-green-700 text-green-600" />
@@ -354,8 +356,8 @@ const JsonNode = memo(
                 e.stopPropagation();
                 handleCopyValue(data as JsonValue);
               }}
-              aria-label={name ? `Copy value of ${name}` : "Copy value"}
-              title={name ? `Copy value of ${name}` : "Copy value"}
+              aria-label={name ? `Copy value of ${name}` : "Değeri kopyala"}
+              title={name ? `Copy value of ${name}` : "Değeri kopyala"}
             >
               {copied ? (
                 <CheckCheck className="size-4 dark:text-green-700 text-green-600" />

@@ -44,7 +44,7 @@ const OAuthStepDetails = ({
       {/* Display error if current step and an error exists */}
       {isCurrent && error && (
         <div className="ml-7 mt-2 p-3 border border-red-300 bg-red-50 rounded-md">
-          <p className="text-sm font-medium text-red-700">Error:</p>
+          <p className="text-sm font-medium text-red-700">Hata:</p>
           <p className="text-xs text-red-600 mt-1">{error.message}</p>
         </div>
       )}
@@ -129,14 +129,15 @@ export const OAuthFlowProgress = ({
 
   return (
     <div className="rounded-md border p-6 space-y-4 mt-4">
-      <h3 className="text-lg font-medium">OAuth Flow Progress</h3>
+      <h3 className="text-lg font-medium">OAuth Akışı İlerlemesi</h3>
       <p className="text-sm text-muted-foreground">
-        Follow these steps to complete OAuth authentication with the server.
+        Sunucuyla OAuth kimlik doğrulamasını tamamlamak için bu adımları
+        izleyin.
       </p>
 
       <div className="space-y-3">
         <OAuthStepDetails
-          label="Metadata Discovery"
+          label="Meta Veri Keşfi"
           {...getStepProps("metadata_discovery")}
         >
           {authState.oauthMetadata && (
@@ -148,7 +149,7 @@ export const OAuthFlowProgress = ({
 
               {authState.resourceMetadata && (
                 <div className="mt-2">
-                  <p className="font-medium">Resource Metadata:</p>
+                  <p className="font-medium">Kaynak Meta Verileri:</p>
                   <p className="text-xs text-muted-foreground">
                     From{" "}
                     {
@@ -202,10 +203,12 @@ export const OAuthFlowProgress = ({
 
               {authState.oauthMetadata && (
                 <div className="mt-2">
-                  <p className="font-medium">Authorization Server Metadata:</p>
+                  <p className="font-medium">
+                    Yetkilendirme Sunucusu Meta Verileri:
+                  </p>
                   {authState.authServerUrl && (
                     <p className="text-xs text-muted-foreground">
-                      From {authorizationServerMetadataDiscoveryUrl}
+                      {authorizationServerMetadataDiscoveryUrl} kaynağından
                     </p>
                   )}
                   <pre className="mt-2 p-2 bg-muted rounded-md overflow-auto max-h-[300px]">
@@ -218,13 +221,13 @@ export const OAuthFlowProgress = ({
         </OAuthStepDetails>
 
         <OAuthStepDetails
-          label="Client Registration"
+          label="İstemci Kaydı"
           {...getStepProps("client_registration")}
         >
           {clientInfo && (
             <details className="text-xs mt-2">
               <summary className="cursor-pointer text-muted-foreground font-medium">
-                Registered Client Information
+                Kayıtlı İstemci Bilgileri
               </summary>
               <pre className="mt-2 p-2 bg-muted rounded-md overflow-auto max-h-[300px]">
                 {JSON.stringify(clientInfo, null, 2)}
@@ -234,12 +237,12 @@ export const OAuthFlowProgress = ({
         </OAuthStepDetails>
 
         <OAuthStepDetails
-          label="Preparing Authorization"
+          label="Yetkilendirme Hazırlanıyor"
           {...getStepProps("authorization_redirect")}
         >
           {authState.authorizationUrl && (
             <div className="mt-2 p-3 border rounded-md bg-muted">
-              <p className="font-medium mb-2 text-sm">Authorization URL:</p>
+              <p className="font-medium mb-2 text-sm">Yetkilendirme URL'si:</p>
               <div className="flex items-center gap-2">
                 <p className="text-xs break-all">
                   {String(authState.authorizationUrl)}
@@ -255,32 +258,33 @@ export const OAuthFlowProgress = ({
                       );
                     } catch (error) {
                       toast({
-                        title: "Invalid URL",
+                        title: "Geçersiz URL",
                         description:
                           error instanceof Error
                             ? error.message
-                            : "The authorization URL is not valid",
+                            : "Yetkilendirme URL'si geçerli değil",
                         variant: "destructive",
                       });
                     }
                   }}
                   className="flex items-center text-blue-500 hover:text-blue-700"
-                  aria-label="Open authorization URL in new tab"
-                  title="Open authorization URL"
+                  aria-label="Yetkilendirme URL'sini yeni sekmede aç"
+                  title="Yetkilendirme URL'sini aç"
                 >
                   <ExternalLink className="h-4 w-4" />
                 </button>
               </div>
               <p className="text-xs text-muted-foreground mt-2">
-                Click the link to authorize in your browser. After
-                authorization, you'll be redirected back to continue the flow.
+                Tarayıcınızda yetkilendirmek için bağlantıya tıklayın.
+                Yetkilendirmeden sonra akışa devam etmek için geri
+                yönlendirileceksiniz.
               </p>
             </div>
           )}
         </OAuthStepDetails>
 
         <OAuthStepDetails
-          label="Request Authorization and acquire authorization code"
+          label="Yetkilendirme iste ve yetkilendirme kodu al"
           {...getStepProps("authorization_code")}
         >
           <div className="mt-3">
@@ -288,7 +292,7 @@ export const OAuthFlowProgress = ({
               htmlFor="authCode"
               className="block text-sm font-medium mb-1"
             >
-              Authorization Code
+              Yetkilendirme Kodu
             </label>
             <div className="flex gap-2">
               <input
@@ -300,7 +304,7 @@ export const OAuthFlowProgress = ({
                     validationError: null,
                   });
                 }}
-                placeholder="Enter the code from the authorization server"
+                placeholder="Yetkilendirme sunucusundan gelen kodu girin"
                 className={`flex h-9 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                   authState.validationError ? "border-red-500" : "border-input"
                 }`}
@@ -312,23 +316,23 @@ export const OAuthFlowProgress = ({
               </p>
             )}
             <p className="text-xs text-muted-foreground mt-1">
-              Once you've completed authorization in the link, paste the code
-              here.
+              Bağlantıdaki yetkilendirmeyi tamamladıktan sonra kodu buraya
+              yapıştırın.
             </p>
           </div>
         </OAuthStepDetails>
 
         <OAuthStepDetails
-          label="Token Request"
+          label="Belirteç İsteği"
           {...getStepProps("token_request")}
         >
           {authState.oauthMetadata && (
             <details className="text-xs mt-2">
               <summary className="cursor-pointer text-muted-foreground font-medium">
-                Token Request Details
+                Belirteç İsteği Ayrıntıları
               </summary>
               <div className="mt-2 p-2 bg-muted rounded-md">
-                <p className="font-medium">Token Endpoint:</p>
+                <p className="font-medium">Belirteç Uç Noktası:</p>
                 <code className="block mt-1 text-xs overflow-x-auto">
                   {authState.oauthMetadata.token_endpoint}
                 </code>
@@ -338,18 +342,18 @@ export const OAuthFlowProgress = ({
         </OAuthStepDetails>
 
         <OAuthStepDetails
-          label="Authentication Complete"
+          label="Kimlik Doğrulama Tamamlandı"
           {...getStepProps("complete")}
         >
           {authState.oauthTokens && (
             <details className="text-xs mt-2">
               <summary className="cursor-pointer text-muted-foreground font-medium">
-                Access Tokens
+                Erişim Belirteçleri
               </summary>
               <p className="mt-1 text-sm">
-                Authentication successful! You can now use the authenticated
-                connection. These tokens will be used automatically for server
-                requests.
+                Kimlik doğrulama başarılı! Artık kimliği doğrulanmış bağlantıyı
+                kullanabilirsiniz. Bu belirteçler sunucu istekleri için otomatik
+                olarak kullanılacak.
               </p>
               <pre className="mt-2 p-2 bg-muted rounded-md overflow-auto max-h-[300px]">
                 {JSON.stringify(authState.oauthTokens, null, 2)}
@@ -366,7 +370,7 @@ export const OAuthFlowProgress = ({
               onClick={proceedToNextStep}
               disabled={authState.isInitiatingAuth}
             >
-              {authState.isInitiatingAuth ? "Processing..." : "Continue"}
+              {authState.isInitiatingAuth ? "İşleniyor..." : "Devam Et"}
             </Button>
           </>
         )}
@@ -381,17 +385,17 @@ export const OAuthFlowProgress = ({
                   window.open(authState.authorizationUrl!, "_blank");
                 } catch (error) {
                   toast({
-                    title: "Invalid URL",
+                    title: "Geçersiz URL",
                     description:
                       error instanceof Error
                         ? error.message
-                        : "The authorization URL is not valid",
+                        : "Yetkilendirme URL'si geçerli değil",
                     variant: "destructive",
                   });
                 }
               }}
             >
-              Open in New Tab
+              Yeni Sekmede Aç
             </Button>
           )}
       </div>

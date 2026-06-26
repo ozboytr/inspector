@@ -75,7 +75,9 @@ const CustomHeaders = ({
         parsed === null ||
         Array.isArray(parsed)
       ) {
-        setJsonError("JSON must be an object with string key-value pairs");
+        setJsonError(
+          "JSON, dize anahtar-değer çiftleri içeren bir nesne olmalıdır",
+        );
         return;
       }
 
@@ -91,7 +93,7 @@ const CustomHeaders = ({
       setJsonError(null);
       setIsJsonMode(false);
     } catch {
-      setJsonError("Invalid JSON format");
+      setJsonError("Geçersiz JSON biçimi");
     }
   };
 
@@ -105,7 +107,7 @@ const CustomHeaders = ({
       <div className={`space-y-3 ${className}`}>
         <div className="flex justify-between items-center gap-2">
           <h4 className="text-sm font-semibold flex-shrink-0">
-            Custom Headers (JSON)
+            Özel Üst Bilgiler (JSON)
           </h4>
           <Button
             type="button"
@@ -114,7 +116,7 @@ const CustomHeaders = ({
             onClick={switchToFormMode}
             className="flex-shrink-0"
           >
-            Switch to Form
+            Forma Geç
           </Button>
         </div>
         <div className="space-y-2">
@@ -126,7 +128,8 @@ const CustomHeaders = ({
           />
           {jsonError && <p className="text-sm text-red-600">{jsonError}</p>}
           <p className="text-xs text-muted-foreground">
-            Enter headers as a JSON object with string key-value pairs.
+            Üst bilgileri dize anahtar-değer çiftleri içeren bir JSON nesnesi
+            olarak girin.
           </p>
         </div>
       </div>
@@ -136,7 +139,9 @@ const CustomHeaders = ({
   return (
     <div className={`space-y-3 ${className}`}>
       <div className="flex justify-between items-center gap-2">
-        <h4 className="text-sm font-semibold flex-shrink-0">Custom Headers</h4>
+        <h4 className="text-sm font-semibold flex-shrink-0">
+          Özel Üst Bilgiler
+        </h4>
         <div className="flex gap-1 flex-shrink-0">
           <Button
             type="button"
@@ -156,15 +161,15 @@ const CustomHeaders = ({
             data-testid="add-header-button"
           >
             <Plus className="w-3 h-3 mr-1" />
-            Add
+            Ekle
           </Button>
         </div>
       </div>
 
       {headers.length === 0 ? (
         <div className="text-center py-4 text-muted-foreground">
-          <p className="text-sm">No custom headers configured</p>
-          <p className="text-xs mt-1">Click "Add" to get started</p>
+          <p className="text-sm">Özel üst bilgi yapılandırılmadı</p>
+          <p className="text-xs mt-1">Başlamak için "Ekle"ye tıklayın</p>
         </div>
       ) : (
         <div className="space-y-2 max-h-[300px] overflow-y-auto">
@@ -182,7 +187,7 @@ const CustomHeaders = ({
               />
               <div className="flex-1 min-w-0 space-y-2">
                 <Input
-                  placeholder="Header Name"
+                  placeholder="Üst Bilgi Adı"
                   value={header.name}
                   onChange={(e) => updateHeader(index, "name", e.target.value)}
                   className="font-mono text-xs"
@@ -190,7 +195,7 @@ const CustomHeaders = ({
                 />
                 <div className="relative">
                   <Input
-                    placeholder="Header Value"
+                    placeholder="Üst Bilgi Değeri"
                     value={header.value}
                     onChange={(e) =>
                       updateHeader(index, "value", e.target.value)
@@ -230,8 +235,9 @@ const CustomHeaders = ({
 
       {headers.length > 0 && (
         <p className="text-xs text-muted-foreground">
-          Use the toggle to enable/disable headers. Only enabled headers with
-          both name and value will be sent.
+          Üst bilgileri etkinleştirmek/devre dışı bırakmak için anahtarı
+          kullanın. Yalnızca hem adı hem de değeri olan etkin üst bilgiler
+          gönderilir.
         </p>
       )}
     </div>

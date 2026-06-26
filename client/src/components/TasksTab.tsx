@@ -72,12 +72,14 @@ const TasksTab = ({
       <div className="flex h-full overflow-hidden p-4 gap-4">
         <div className="w-1/3">
           <ListPane
-            title="Tasks"
+            title="Görevler"
             items={tasks}
             setSelectedItem={setSelectedTask}
             listItems={listTasks}
             clearItems={clearTasks}
-            buttonText={nextCursor ? "List More Tasks" : "List Tasks"}
+            buttonText={
+              nextCursor ? "Daha Fazla Görev Listele" : "Görevleri Listele"
+            }
             isButtonDisabled={!nextCursor && tasks.length > 0}
             renderItem={(task) => (
               <div className="flex items-center gap-2 overflow-hidden w-full">
@@ -98,7 +100,7 @@ const TasksTab = ({
           {error && (
             <Alert variant="destructive" className="mb-4">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Error</AlertTitle>
+              <AlertTitle>Hata</AlertTitle>
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
@@ -108,7 +110,7 @@ const TasksTab = ({
               <div className="flex items-center justify-between border-b pb-4">
                 <div>
                   <h2 className="text-2xl font-bold tracking-tight">
-                    Task Details
+                    Görev Ayrıntıları
                   </h2>
                   <p className="text-muted-foreground">
                     ID: {displayedTask.taskId}
@@ -136,7 +138,7 @@ const TasksTab = ({
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-lg border p-3">
                   <p className="text-sm font-medium text-muted-foreground">
-                    Status
+                    Durum
                   </p>
                   <div className="mt-1 flex items-center gap-2">
                     <TaskStatusIcon status={displayedTask.status} />
@@ -158,7 +160,7 @@ const TasksTab = ({
                 </div>
                 <div className="rounded-lg border p-3">
                   <p className="text-sm font-medium text-muted-foreground">
-                    Last Updated
+                    Son Güncelleme
                   </p>
                   <p className="mt-1 font-medium">
                     {new Date(displayedTask.lastUpdatedAt).toLocaleString()}
@@ -166,7 +168,7 @@ const TasksTab = ({
                 </div>
                 <div className="rounded-lg border p-3">
                   <p className="text-sm font-medium text-muted-foreground">
-                    Created At
+                    Oluşturulma Zamanı
                   </p>
                   <p className="mt-1 font-medium">
                     {new Date(displayedTask.createdAt).toLocaleString()}
@@ -178,7 +180,7 @@ const TasksTab = ({
                   </p>
                   <p className="mt-1 font-medium">
                     {displayedTask.ttl === null
-                      ? "Infinite"
+                      ? "Sonsuz"
                       : `${displayedTask.ttl}ms`}
                   </p>
                 </div>
@@ -187,7 +189,7 @@ const TasksTab = ({
               {displayedTask.statusMessage && (
                 <div className="rounded-lg border p-3">
                   <p className="text-sm font-medium text-muted-foreground">
-                    Status Message
+                    Durum Mesajı
                   </p>
                   <p className="mt-1 whitespace-pre-wrap">
                     {displayedTask.statusMessage}
@@ -196,7 +198,7 @@ const TasksTab = ({
               )}
 
               <div className="space-y-2">
-                <h3 className="text-lg font-semibold">Full Task Object</h3>
+                <h3 className="text-lg font-semibold">Tam Görev Nesnesi</h3>
                 <div className="rounded-md border">
                   <JsonView data={displayedTask} />
                 </div>
@@ -206,8 +208,8 @@ const TasksTab = ({
             <div className="flex h-full items-center justify-center text-muted-foreground">
               <div className="text-center">
                 <Clock className="mx-auto mb-4 h-12 w-12 opacity-20" />
-                <h3 className="text-lg font-medium">No Task Selected</h3>
-                <p>Select a task from the list to view its details.</p>
+                <h3 className="text-lg font-medium">Görev Seçilmedi</h3>
+                <p>Ayrıntılarını görüntülemek için listeden bir görev seçin.</p>
                 <Button
                   variant="outline"
                   size="sm"
@@ -215,7 +217,7 @@ const TasksTab = ({
                   onClick={listTasks}
                 >
                   <RefreshCw className="mr-2 h-4 w-4" />
-                  Refresh Tasks
+                  Görevleri Yenile
                 </Button>
               </div>
             </div>

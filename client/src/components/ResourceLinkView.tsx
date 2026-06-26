@@ -32,7 +32,7 @@ const ResourceLinkView = memo(
         return (
           <div className="mt-2">
             <div className="flex justify-between items-center mb-1">
-              <span className="font-semibold text-red-600">Error:</span>
+              <span className="font-semibold text-red-600">Hata:</span>
             </div>
             <div className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 p-2 rounded break-all">
               {resourceError}
@@ -44,7 +44,7 @@ const ResourceLinkView = memo(
         return (
           <div className="mt-2">
             <div className="flex justify-between items-center mb-1">
-              <span className="font-semibold text-green-600">Resource:</span>
+              <span className="font-semibold text-green-600">Kaynak:</span>
             </div>
             <JsonView data={resourceContent} className="bg-background" />
           </div>
@@ -83,7 +83,7 @@ const ResourceLinkView = memo(
           tabIndex={onReadResource ? 0 : -1}
           role="button"
           aria-expanded={expanded}
-          aria-label={`${expanded ? "Collapse" : "Expand"} resource ${uri}`}
+          aria-label={`${expanded ? "Daralt" : "Genişlet"} resource ${uri}`}
         >
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-2 mb-1">

@@ -24,12 +24,11 @@ const SamplingTab = ({ pendingRequests, onApprove, onReject }: Props) => {
       <div className="h-96">
         <Alert>
           <AlertDescription>
-            When the server requests LLM sampling, requests will appear here for
-            approval.
+            Sunucu LLM örneklemesi istediğinde, onay istekleri burada görünür.
           </AlertDescription>
         </Alert>
         <div className="mt-4 space-y-4">
-          <h3 className="text-lg font-semibold">Recent Requests</h3>
+          <h3 className="text-lg font-semibold">Son İstekler</h3>
           {pendingRequests.map((request) => (
             <SamplingRequest
               key={request.id}
@@ -39,7 +38,7 @@ const SamplingTab = ({ pendingRequests, onApprove, onReject }: Props) => {
             />
           ))}
           {pendingRequests.length === 0 && (
-            <p className="text-gray-500">No pending requests</p>
+            <p className="text-gray-500">Bekleyen istek yok</p>
           )}
         </div>
       </div>

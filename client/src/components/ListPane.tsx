@@ -66,7 +66,7 @@ const ListPane = <T extends object>({
             {!isSearchExpanded ? (
               <button
                 name="search"
-                aria-label="Search"
+                aria-label="Ara"
                 onClick={handleSearchClick}
                 className="p-2 hover:bg-gray-100 dark:hover:bg-secondary rounded-md transition-all duration-300 ease-in-out"
               >
@@ -80,7 +80,7 @@ const ListPane = <T extends object>({
                     ref={searchInputRef}
                     name="search"
                     type="text"
-                    placeholder="Search..."
+                    placeholder="Ara..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onBlur={handleSearchBlur}
@@ -108,7 +108,7 @@ const ListPane = <T extends object>({
             onClick={clearItems}
             disabled={items.length === 0}
           >
-            Clear
+            Temizle
           </Button>
         )}
         <div className="space-y-2 overflow-y-auto max-h-96">

@@ -322,8 +322,8 @@ const AppsTab = ({
                 </div>
               );
             }}
-            title="MCP Apps"
-            buttonText="Refresh Apps"
+            title="MCP Uygulamaları"
+            buttonText="Uygulamaları Yenile"
           />
         )}
 
@@ -338,7 +338,7 @@ const AppsTab = ({
                   />
                 )}
                 <h3 className="font-semibold">
-                  {selectedTool ? selectedTool.name : "Select an app"}
+                  {selectedTool ? selectedTool.name : "Bir uygulama seçin"}
                 </h3>
               </div>
               <div className="flex items-center gap-2">
@@ -347,7 +347,7 @@ const AppsTab = ({
                     onClick={() => setIsMaximized(!isMaximized)}
                     variant="ghost"
                     size="sm"
-                    aria-label={isMaximized ? "Minimize" : "Maximize"}
+                    aria-label={isMaximized ? "Küçült" : "Büyüt"}
                   >
                     {isMaximized ? (
                       <Minimize2 className="w-4 h-4" />
@@ -361,7 +361,7 @@ const AppsTab = ({
                     onClick={handleDeselectTool}
                     variant="ghost"
                     size="sm"
-                    aria-label="Close app"
+                    aria-label="Uygulamayı kapat"
                   >
                     <X className="w-4 h-4" />
                   </Button>
@@ -395,7 +395,9 @@ const AppsTab = ({
                         )}
 
                         <div className="space-y-4 border rounded-lg p-4 bg-muted/30">
-                          <h4 className="font-medium text-sm">App Input</h4>
+                          <h4 className="font-medium text-sm">
+                            Uygulama Girdisi
+                          </h4>
                           {Object.entries(
                             selectedTool.inputSchema.properties ?? [],
                           ).map(([key, value]) => {
@@ -478,7 +480,7 @@ const AppsTab = ({
                                         className="text-sm font-medium text-gray-700 dark:text-gray-300"
                                       >
                                         {prop.description ||
-                                          "Toggle this option"}
+                                          "Bu seçeneği değiştir"}
                                       </label>
                                     </div>
                                   ) : prop.type === "string" && prop.enum ? (
@@ -500,7 +502,7 @@ const AppsTab = ({
                                         <SelectValue
                                           placeholder={
                                             prop.description ||
-                                            "Select an option"
+                                            "Bir seçenek seçin"
                                           }
                                         />
                                       </SelectTrigger>
@@ -621,7 +623,9 @@ const AppsTab = ({
                             ) : (
                               <Play className="w-4 h-4 mr-2" />
                             )}
-                            {isOpeningApp ? "Opening App..." : "Open App"}
+                            {isOpeningApp
+                              ? "Uygulama Açılıyor..."
+                              : "Uygulamayı Aç"}
                           </Button>
                         </div>
                       </div>
@@ -634,7 +638,7 @@ const AppsTab = ({
                               variant="outline"
                               size="sm"
                             >
-                              Back to Input
+                              Girdiye Dön
                             </Button>
                           </div>
                         )}
@@ -656,7 +660,7 @@ const AppsTab = ({
             ) : (
               <div className="flex flex-col items-center justify-center py-12 text-muted-foreground space-y-4">
                 <AlertCircle className="w-12 h-12 opacity-20" />
-                <p>Select an app from the list to get started</p>
+                <p>Başlamak için listeden bir uygulama seçin</p>
                 {appTools.length === 0 && (
                   <p className="text-xs text-center max-w-[200px]">
                     No MCP Apps available. Apps are tools that include a{" "}

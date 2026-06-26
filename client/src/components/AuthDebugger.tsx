@@ -94,7 +94,7 @@ const AuthDebugger = ({
         statusMessage: {
           type: "error",
           message:
-            "Please enter a server URL in the sidebar before authenticating",
+            "Kimlik doğrulamadan önce kenar çubuğuna bir sunucu URL'si girin",
         },
       });
       return;
@@ -148,7 +148,7 @@ const AuthDebugger = ({
         statusMessage: {
           type: "error",
           message:
-            "Please enter a server URL in the sidebar before authenticating",
+            "Kimlik doğrulamadan önce kenar çubuğuna bir sunucu URL'si girin",
         },
       });
       return;
@@ -193,7 +193,7 @@ const AuthDebugger = ({
                 error instanceof Error ? error : new Error(String(error)),
               statusMessage: {
                 type: "error",
-                message: `Invalid authorization URL: ${error instanceof Error ? error.message : String(error)}`,
+                message: `Geçersiz yetkilendirme URL'si: ${error instanceof Error ? error.message : String(error)}`,
               },
             });
             return;
@@ -217,8 +217,8 @@ const AuthDebugger = ({
           type: "info",
           message:
             currentState.oauthStep === "complete"
-              ? "Authentication completed successfully"
-              : "Please complete authentication in the opened window and enter the code",
+              ? "Kimlik doğrulama başarıyla tamamlandı"
+              : "Lütfen açılan pencerede kimlik doğrulamayı tamamlayın ve kodu girin",
         },
       });
     } catch (error) {
@@ -226,7 +226,7 @@ const AuthDebugger = ({
       updateAuthState({
         statusMessage: {
           type: "error",
-          message: `Failed to start OAuth flow: ${error instanceof Error ? error.message : String(error)}`,
+          message: `OAuth akışı başlatılamadı: ${error instanceof Error ? error.message : String(error)}`,
         },
       });
     } finally {
@@ -244,7 +244,7 @@ const AuthDebugger = ({
         ...EMPTY_DEBUGGER_STATE,
         statusMessage: {
           type: "success",
-          message: "OAuth tokens cleared successfully",
+          message: "OAuth belirteçleri başarıyla temizlendi",
         },
       });
 
@@ -258,9 +258,9 @@ const AuthDebugger = ({
   return (
     <div className="w-full p-4">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">Authentication Settings</h2>
+        <h2 className="text-2xl font-bold">Kimlik Doğrulama Ayarları</h2>
         <Button variant="outline" onClick={onBack}>
-          Back to Connect
+          Bağlanmaya Dön
         </Button>
       </div>
 
@@ -268,13 +268,14 @@ const AuthDebugger = ({
         <div className="flex flex-col gap-6">
           <div className="grid w-full gap-2">
             <p className="text-muted-foreground mb-4">
-              Configure authentication settings for your MCP server connection.
+              MCP sunucu bağlantınız için kimlik doğrulama ayarlarını
+              yapılandırın.
             </p>
 
             <div className="rounded-md border p-6 space-y-6">
-              <h3 className="text-lg font-medium">OAuth Authentication</h3>
+              <h3 className="text-lg font-medium">OAuth Kimlik Doğrulaması</h3>
               <p className="text-sm text-muted-foreground mb-2">
-                Use OAuth to securely authenticate with the MCP server.
+                MCP sunucusuyla güvenli kimlik doğrulamak için OAuth kullanın.
               </p>
 
               {authState.statusMessage && (
@@ -284,7 +285,7 @@ const AuthDebugger = ({
               <div className="space-y-4">
                 {authState.oauthTokens && (
                   <div className="space-y-2">
-                    <p className="text-sm font-medium">Access Token:</p>
+                    <p className="text-sm font-medium">Erişim Belirteci:</p>
                     <div className="bg-muted p-2 rounded-md text-xs overflow-x-auto">
                       {authState.oauthTokens.access_token.substring(0, 25)}...
                     </div>
@@ -298,8 +299,8 @@ const AuthDebugger = ({
                     disabled={authState.isInitiatingAuth}
                   >
                     {authState.oauthTokens
-                      ? "Guided Token Refresh"
-                      : "Guided OAuth Flow"}
+                      ? "Kılavuzlu Belirteç Yenileme"
+                      : "Kılavuzlu OAuth Akışı"}
                   </Button>
 
                   <Button
@@ -307,20 +308,20 @@ const AuthDebugger = ({
                     disabled={authState.isInitiatingAuth}
                   >
                     {authState.isInitiatingAuth
-                      ? "Initiating..."
+                      ? "Başlatılıyor..."
                       : authState.oauthTokens
-                        ? "Quick Refresh"
-                        : "Quick OAuth Flow"}
+                        ? "Hızlı Yenileme"
+                        : "Hızlı OAuth Akışı"}
                   </Button>
 
                   <Button variant="outline" onClick={handleClearOAuth}>
-                    Clear OAuth State
+                    OAuth Durumunu Temizle
                   </Button>
                 </div>
 
                 <p className="text-xs text-muted-foreground">
-                  Choose "Guided" for step-by-step instructions or "Quick" for
-                  the standard automatic flow.
+                  Adım adım yönergeler için "Kılavuzlu", standart otomatik akış
+                  için "Hızlı" seçeneğini seçin.
                 </p>
               </div>
             </div>

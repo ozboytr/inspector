@@ -75,9 +75,9 @@ const ToolResults = ({
     if (!parsedResult.success) {
       return (
         <>
-          <h4 className="font-semibold mb-2">Invalid Tool Result:</h4>
+          <h4 className="font-semibold mb-2">Geçersiz Araç Sonucu:</h4>
           <JsonView data={toolResult} />
-          <h4 className="font-semibold mb-2">Errors:</h4>
+          <h4 className="font-semibold mb-2">Hatalar:</h4>
           {parsedResult.error.issues.map((issue, idx) => (
             <JsonView data={issue} key={idx} />
           ))}
@@ -109,7 +109,7 @@ const ToolResults = ({
         validationResult = {
           isValid: false,
           error:
-            "Tool has an output schema but did not return structured content",
+            "Aracın bir çıktı şeması var ancak yapılandırılmış içerik döndürmedi",
         };
       } else if (structuredResult.structuredContent) {
         validationResult = validateToolOutput(
@@ -137,16 +137,20 @@ const ToolResults = ({
         <h4 className="font-semibold mb-2">
           Tool Result:{" "}
           {isError ? (
-            <span className="text-red-600 font-semibold">Error</span>
+            <span className="text-red-600 font-semibold">Hata</span>
           ) : isTaskRunning ? (
-            <span className="text-yellow-600 font-semibold">Task Running</span>
+            <span className="text-yellow-600 font-semibold">
+              Görev Çalışıyor
+            </span>
           ) : (
-            <span className="text-green-600 font-semibold">Success</span>
+            <span className="text-green-600 font-semibold">Başarılı</span>
           )}
         </h4>
         {structuredResult.structuredContent && (
           <div className="mb-4">
-            <h5 className="font-semibold mb-2 text-sm">Structured Content:</h5>
+            <h5 className="font-semibold mb-2 text-sm">
+              Yapılandırılmış İçerik:
+            </h5>
             <div className="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
               <JsonView data={structuredResult.structuredContent} />
               {validationResult && (
@@ -189,7 +193,7 @@ const ToolResults = ({
             {structuredResult.structuredContent && (
               <>
                 <h5 className="font-semibold mb-2 text-sm">
-                  Unstructured Content:
+                  Yapılandırılmamış İçerik:
                 </h5>
                 {compatibilityResult?.hasMatch && (
                   <div className="mb-2 p-2 rounded text-sm bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200">
@@ -206,7 +210,7 @@ const ToolResults = ({
                 {item.type === "image" && (
                   <img
                     src={`data:${item.mimeType};base64,${item.data}`}
-                    alt="Tool result image"
+                    alt="Araç sonucu görseli"
                     className="max-w-full h-auto"
                   />
                 )}
@@ -218,7 +222,7 @@ const ToolResults = ({
                       src={`data:${item.resource.mimeType};base64,${item.resource.blob}`}
                       className="w-full"
                     >
-                      <p>Your browser does not support audio playback</p>
+                      <p>Tarayıcınız ses oynatmayı desteklemiyor</p>
                     </audio>
                   ) : (
                     <JsonView data={item.resource} />
@@ -243,7 +247,7 @@ const ToolResults = ({
   } else if ("toolResult" in toolResult) {
     return (
       <>
-        <h4 className="font-semibold mb-2">Tool Result (Legacy):</h4>
+        <h4 className="font-semibold mb-2">Araç Sonucu (Eski):</h4>
         <JsonView data={toolResult.toolResult} />
       </>
     );
